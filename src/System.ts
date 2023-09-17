@@ -1,5 +1,7 @@
 // import statements for hardware
-import {Cpu} from "./hardware/Cpu";
+import { Cpu } from "./hardware/Cpu";
+import { Hardware } from "./hardware/Hardware";
+import { Memory } from "./hardware/Memory";
 
 
 /*
@@ -14,31 +16,31 @@ const CLOCK_INTERVAL= 500;               // This is in ms (milliseconds) so 1000
                                         // make it larger.
 
 
-export class System {
+export class System extends Hardware {
 
     private _CPU : Cpu = null;
-    
     public running: boolean = false;
 
+    public memory = new Memory();
+    //public cpu = new Cpu();
+
     constructor() {
-        
-        console.log("Hello TSIRAM!");
-
-
+        super("System", 0);
         this._CPU = new Cpu();
-        
         /*
         Start the system (Analogous to pressing the power button and having voltages flow through the components)
         When power is applied to the system clock, it begins sending pulses to all clock observing hardware
         components so they can act on each clock cycle.
          */
-
         this.startSystem();
-
     }
 
     public startSystem(): boolean {
-
+        //created upon start of the system
+        this.memory.log();
+        this.log();
+        this._CPU.log();
+	    this.memory.Display(2780);
         return true;
     }
 

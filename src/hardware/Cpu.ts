@@ -1,9 +1,9 @@
-import {System} from "../System";
+import { System } from "../System";
+import { Hardware } from "./Hardware";
 
-export class Cpu {
+export class Cpu extends Hardware{
 
     constructor() {
-        
-        
+        super("Cpu", 0);
     }
 }
