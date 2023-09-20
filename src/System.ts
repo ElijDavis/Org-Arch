@@ -40,7 +40,7 @@ export class System extends Hardware {
         this.memory.log();
         this.log();
         this._CPU.log();
-	    this.memory.Display(2780);
+	    this.memory.Display(0x20);
         return true;
     }
 
@@ -52,3 +52,13 @@ export class System extends Hardware {
 }
 
 let system: System = new System();
+
+        /*
+
+        constructor(){
+            interval( () => {
+                
+            }, 1000)
+        }
+
+        */

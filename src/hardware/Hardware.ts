@@ -18,7 +18,7 @@ export class Hardware {
         }
     }
 
-    public hexlog(input: number, length: number) {
+    public hexlog(input:number) {
         console.log(input.toString(16));
     }
 }
