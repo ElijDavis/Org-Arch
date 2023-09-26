@@ -2,6 +2,7 @@
 import { Cpu } from "./hardware/Cpu";
 import { Hardware } from "./hardware/Hardware";
 import { Memory } from "./hardware/Memory";
+import { Clock } from "./hardware/Clock";
 
 
 /*
@@ -22,7 +23,7 @@ export class System extends Hardware {
     public running: boolean = false;
 
     public memory = new Memory();
-    //public cpu = new Cpu();
+    public clock = new Clock(CLOCK_INTERVAL);
 
     constructor() {
         super("System", 0);
@@ -37,10 +38,12 @@ export class System extends Hardware {
 
     public startSystem(): boolean {
         //created upon start of the system
-        this.memory.log();
-        this.log();
-        this._CPU.log();
-	    this.memory.Display(0x20);
+        this.memory.log("created");
+        this.log("created");
+        this._CPU.log("created");
+        this.clock.log("created");
+        this.memory.Display(20);
+        this.clock;
         return true;
     }
 
