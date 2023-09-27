@@ -18,8 +18,7 @@ export class Hardware {
         }
     }
 
-    public hexlog(int: number, length?: number) {
-        this.log(int.toString(16).toUpperCase());
-        //console.log(int.toString(16).toUpperCase());
+    public hexlog(int: number, length: number) {
+        this.log(int.toString(16).toUpperCase().padStart(length,'0'));
     }
 }

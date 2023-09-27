@@ -43,7 +43,9 @@ export class System extends Hardware {
         this._CPU.log("created");
         this.clock.log("created");
         this.memory.Display(20);
-        this.clock;
+        this.clock.setTracker(this.memory);
+        this.clock.setTracker(this._CPU);
+        this.clock.startclock(CLOCK_INTERVAL);
         return true;
     }
 

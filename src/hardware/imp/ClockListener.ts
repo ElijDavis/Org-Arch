@@ -1,3 +1,3 @@
 export interface ClockListener {
-	pulse() : void;
+	pulse(): void;
 }

@@ -14,8 +14,8 @@ export class Memory extends Hardware implements ClockListener{
     public Display(length: number) {
         for (let j = 0; j < length; j++) {
             this.address[length];
-            this.address[j+1] = this.address[j] + 1;
-            this.hexlog(this.address[j]);
+            this.address[j + 1] = this.address[j] + 1;
+            this.hexlog(this.address[j],4);
         }
     }
 

@@ -8,7 +8,8 @@ export class Cpu extends Hardware implements ClockListener{
         let cpuClockCount;
     }
     //variables
-    public cpuClockCount:number = 0;
+    public cpuClockCount: number = 0;
+
     //Methods
     pulse() {
         this.cpuClockCount = this.cpuClockCount++;

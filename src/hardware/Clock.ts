@@ -4,15 +4,20 @@ import { ClockListener } from "./imp/ClockListener";
 export class Clock extends Hardware{
 	constructor(time){
 		super("Clock", 0);
-		setInterval(() => {
-			this.log("hello");
-		},time)
+		
 	}
 	//variables
 	private tracker: ClockListener[] = [];
 
 	//methods
-	public setTracker():void {
-		
+	public setTracker(CL:ClockListener) {
+		this.tracker.push(CL);
+	}
+	public startclock(time) {
+		setInterval(() => {
+			for (let i = 0; i < this.tracker.length; i++) {
+				this.tracker[i].pulse();
+			}
+		}, time)
 	}
 }
