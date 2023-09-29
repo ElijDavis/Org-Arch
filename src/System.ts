@@ -45,7 +45,7 @@ export class System extends Hardware {
         this.memory.Display(20);
         this.clock.setTracker(this.memory);
         this.clock.setTracker(this._CPU);
-        this.clock.startclock(CLOCK_INTERVAL);
+        //this.clock.startclock(CLOCK_INTERVAL);
         return true;
     }
 
@@ -57,13 +57,3 @@ export class System extends Hardware {
 }
 
 let system: System = new System();
-
-        /*
-
-        constructor(){
-            interval( () => {
-                
-            }, 1000)
-        }
-
-        */
