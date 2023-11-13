@@ -3,6 +3,7 @@ import { Cpu } from "./hardware/Cpu";
 import { Hardware } from "./hardware/Hardware";
 import { Memory } from "./hardware/Memory";
 import { Clock } from "./hardware/Clock";
+import { MMU } from "./hardware/MMU";
 
 
 /*
@@ -22,7 +23,8 @@ export class System extends Hardware {
     private _CPU : Cpu = null;
     public running: boolean = false;
 
-    public memory = new Memory();
+    public memory = new Memory(65536);
+    public mmu = new MMU();
     public clock = new Clock(CLOCK_INTERVAL);
 
     constructor() {
@@ -46,6 +48,7 @@ export class System extends Hardware {
         this.clock.setTracker(this.memory);
         this.clock.setTracker(this._CPU);
         //this.clock.startclock(CLOCK_INTERVAL);
+        this.mmu.createProg();
         return true;
     }
 

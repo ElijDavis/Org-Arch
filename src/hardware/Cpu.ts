@@ -13,6 +13,6 @@ export class Cpu extends Hardware implements ClockListener{
     //Methods
     pulse() {
         this.cpuClockCount = this.cpuClockCount++;
-        this.log("recieved clock pulse - CPU Clock Count: " + this.cpuClockCount)
+        this.log("recieved clock pulse - CPU Clock Count: " + this.cpuClockCount++)
     }
 }
