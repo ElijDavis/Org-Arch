@@ -23,7 +23,7 @@ export class System extends Hardware {
     private _CPU : Cpu = null;
     public running: boolean = false;
 
-    public memory = new Memory(65536);
+    public memory = new Memory(6502);
     public mmu = new MMU();
     public clock = new Clock(CLOCK_INTERVAL);
 
@@ -44,11 +44,11 @@ export class System extends Hardware {
         this.log("created");
         this._CPU.log("created");
         this.clock.log("created");
-        this.memory.Display(20);
-        this.clock.setTracker(this.memory);
+        //this.memory.Display(20);
+        //this.clock.setTracker(this.memory);
         this.clock.setTracker(this._CPU);
         //this.clock.startclock(CLOCK_INTERVAL);
-        this.mmu.createProg();
+        //this.mmu.createProg();
         return true;
     }
 

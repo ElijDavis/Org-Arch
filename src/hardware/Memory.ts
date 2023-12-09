@@ -2,7 +2,6 @@ import { Hardware } from "./Hardware";
 import { ClockListener } from "./imp/ClockListener";
 
 export class Memory extends Hardware implements ClockListener{
-
     constructor(totalSpace: number) {
         super("Memory", 0);
         this.totalSpace = totalSpace;
@@ -10,7 +9,7 @@ export class Memory extends Hardware implements ClockListener{
         this.address = new Array(this.totalSpace).fill(0x00);
     }
     //Variables
-    private totalSpace: number;
+    private totalSpace: number = 5602;
     private address: number[] = [];
     private memory: number[] = [];
 
@@ -33,7 +32,7 @@ export class Memory extends Hardware implements ClockListener{
     }
 
     public read() {
-        this.mdr = this.memory[this.mar];
+        return this.mdr = this.memory[this.mar];
     }
 
     public write() {
@@ -46,7 +45,8 @@ export class Memory extends Hardware implements ClockListener{
     public setMDR(Dat: number) {
         this.mdr = Dat;
     }
-    public getMAR() {
+    public getMAR(Dat: number) {
+        //return this.mar = this.memory[Dat];
         return this.mar;
     }
     public setMAR(Addr: number) {

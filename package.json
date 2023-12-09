@@ -3,11 +3,9 @@
   "version": "0.0.1",
   "description": "A Virtual 6502 Computer built in TypeScript running in Node.js",
   "main": "dist/System.js",
-  "dependencies": {
-    "typescript": "^3.7.4"
-  },
   "devDependencies": {
-    "@types/node": "^13.1.6"
+    "@types/node": "^13.1.6",
+    "typescript": "^5.3.3"
   },
   "scripts": {
     "start": "node ./dist/System.js",
