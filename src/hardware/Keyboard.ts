@@ -4,16 +4,20 @@ export class Keyboard extends Hardware implements Interrupt {
     constructor() {
         super("Keyboard", 0);
     }
-
     /* Variables */
+    //private interruptController = new InterruptController();
     private IRQ: number = 0x01;
+    private active: boolean = false;
 
     /* Objects - Arrays */
 
     /* Methods */
 
-    //gets the key input and only stops when cntrl c is pressed
+    //this function does not work because std.setRawMode() is apparently not a function
+    //when researching reasons why it may be because of a child_process property
+    //other wise I tried setting the child_process to false, but wasn't able to access/find it
     private monitorKeys() {
+        this.active = true;
         /*
         character stream from stdin code (most of the contents of this function) taken from here
         https://stackoverflow.com/questions/5006821/nodejs-how-to-read-keystrokes-from-stdin
@@ -22,7 +26,7 @@ export class Keyboard extends Hardware implements Interrupt {
          */
         var stdin = process.stdin;
         // without this, we would only get streams once enter is pressed
-        stdin.setRawMode(true);
+        /*stdin.setRawMode(true);*/
         // resume stdin in the parent process (node app won't quit all by itself
         // unless an error or process.exit() happens)
         stdin.resume();
@@ -38,6 +42,7 @@ export class Keyboard extends Hardware implements Interrupt {
             // this let's us break out with ctrl-c
             if (key.toString() === '\u0003') {
                 process.exit();
+                this.active = true;
             }
             // write the key to stdout all normal like
             //process.stdout.write( key);
@@ -55,6 +60,10 @@ export class Keyboard extends Hardware implements Interrupt {
     }
 
     interrupt() {
+        return this.active;
+    }
 
+    public getIRQ() {
+        return this.IRQ;
     }
 }
